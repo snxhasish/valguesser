@@ -182,10 +182,21 @@
   --shadow-2xl: 3px 3px 0px 0px hsl(206.1538 28.0576% 27.2549% / 2.50);
 }
 
+/* Feed-scroller */
+.feed-scroll {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+}
+
+.feed-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);

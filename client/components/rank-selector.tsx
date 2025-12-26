@@ -1,20 +1,23 @@
-"use client";
-
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { CircleCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ranks from "@/exports/ranks";
 import Image from "next/image";
-import { useState } from "react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
-const RankSelector = () => {
-    const [selectedRank, setSelectedRank] = useState<{ id: string, tier: number }>({ id: "iron", tier: 1 });
-
+const RankSelector = ({
+    selectedRank = { id: "iron", tier: 1 },
+    setSelectedRank
+}: {
+    selectedRank?: { id: string, tier: number },
+    setSelectedRank: ({ id, tier }: { id: string, tier: number }) => void
+}) => {
     return (
         <RadioGroupPrimitive.Root
-            defaultValue={ranks[0].id}
             className="max-w-md w-full grid grid-cols-3 gap-2"
+            onValueChange={(v) => {
+                const [id, tier] = v.split("-");
+                setSelectedRank({ id, tier: Number(tier) });
+            }}
         >
             {ranks.map((option) => (
                 <RadioGroupPrimitive.Item

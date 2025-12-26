@@ -16,13 +16,13 @@ router.get("/", async (req, res) => {
     //     reward: 10
     // });
 
-    const [clip] = await Clips.aggregate([
-        { $sample: { size: 1 } }
+    const clips = await Clips.aggregate([
+        { $sample: { size: 10 } }
     ]);
 
-    console.log(clip);
+    console.log(clips);
 
-    res.status(200).json({ clip });
+    res.status(200).json({ clips });
 });
 
 export default router;

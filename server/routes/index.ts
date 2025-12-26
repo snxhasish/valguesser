@@ -1,8 +1,8 @@
 import express from "express";
-import clipRoutes from "./clip";
+import feedRoutes from "./feed";
 
 const router = express.Router();
 
-router.use("/clip", clipRoutes);
+router.use("/feed", feedRoutes);
 
 export default router;
